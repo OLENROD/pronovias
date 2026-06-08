@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pronovias · Modelo de Valuación · Business Plan 5Y</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400&family=Archivo:wght@400;500;600;700&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --paper:#F4EEE3; --paper2:#EDE5D6; --card:#FBF8F1; --ink:#241F1A; --ink2:#5A5046;
+  --line:#D8CDB9; --line2:#E7DECC;
+  --bronze:#9C7A43; --bronze-d:#7A5E30; --bronze-l:#C7A86A;
+  --wine:#7C2B3B; --slate:#3C4A5A; --sage:#6E7A52; --blush:#C98B8B;
+  --green:#41734F; --red:#A3413C;
+  --shadow:0 1px 2px rgba(60,45,25,.06),0 8px 28px -12px rgba(60,45,25,.18);
+  --shadow-lg:0 24px 60px -28px rgba(50,35,15,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Archivo',sans-serif;
+  font-size:14px; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 18% -10%,rgba(199,168,106,.16),transparent 42%),radial-gradient(circle at 92% 4%,rgba(124,43,59,.07),transparent 38%);
+  background-attachment:fixed;
+}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+h1,h2,h3,.display{font-family:'Fraunces',serif}
+::selection{background:var(--bronze-l);color:#241F1A}
+
+/* ===== Header ===== */
+header{
+  position:sticky;top:0;z-index:60;
+  backdrop-filter:saturate(140%) blur(10px);
+  background:linear-gradient(180deg,rgba(244,238,227,.97),rgba(244,238,227,.86));
+  border-bottom:1px solid var(--line);
+}
+.head-inner{max-width:1480px;margin:0 auto;padding:14px 26px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;line-height:1.05}
+.brand .name{font-family:'Fraunces',serif;font-weight:600;font-size:25px;letter-spacing:.18em;text-transform:uppercase}
+.brand .sub{font-family:'Archivo Narrow',sans-serif;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--bronze-d);margin-top:3px}
+.head-val{margin-left:auto;display:flex;align-items:center;gap:26px}
+.val-badge{text-align:right}
+.val-badge .lbl{font-family:'Archivo Narrow',sans-serif;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink2)}
+.val-badge .big{font-family:'Fraunces',serif;font-weight:600;font-size:30px;line-height:1;letter-spacing:-.01em}
+.val-badge .big small{font-size:14px;font-weight:500;color:var(--bronze-d);margin-left:3px}
+.val-delta{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;margin-top:4px;display:inline-block}
+
+/* scenario pills */
+.scen{display:flex;gap:0;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.scen button{font-family:'Archivo Narrow',sans-serif;border:none;background:transparent;color:var(--ink2);
+  padding:8px 15px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;font-weight:600;transition:.18s}
+.scen button.active{background:var(--ink);color:var(--paper)}
+.scen button:not(.active):hover{background:var(--paper2)}
+
+/* ===== Layout ===== */
+.wrap{max-width:1480px;margin:0 auto;padding:24px 26px 70px;display:grid;grid-template-columns:312px 1fr;gap:26px;align-items:start}
+
+/* ===== Lever panel ===== */
+aside{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow);overflow:hidden}
+.aside-h{padding:16px 20px 13px;border-bottom:1px solid var(--line2);display:flex;align-items:center;justify-content:space-between}
+.aside-h .t{font-family:'Fraunces',serif;font-size:17px;font-weight:600}
+.aside-h .t span{display:block;font-family:'Archivo Narrow',sans-serif;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--bronze-d);font-weight:600;margin-top:1px}
+.reset{font-family:'Archivo Narrow',sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);background:var(--paper);
+  color:var(--ink2);border-radius:8px;padding:6px 9px;cursor:pointer;font-weight:600;transition:.15s}
+.reset:hover{border-color:var(--bronze);color:var(--bronze-d)}
+.lever-group{padding:15px 20px 6px}
+.lever-group+.lever-group{border-top:1px solid var(--line2)}
+.lg-title{font-family:'Archivo Narrow',sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze-d);font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.lg-title::before{content:"";width:14px;height:1.5px;background:var(--bronze)}
+.lever{margin-bottom:15px}
+.lever .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.lever label{font-size:12px;color:var(--ink);font-weight:500}
+.lever .v{font-family:'Archivo',sans-serif;font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;color:var(--bronze-d);
+  background:var(--paper);border:1px solid var(--line2);border-radius:6px;padding:1px 7px;min-width:48px;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--bronze) var(--pct,50%),var(--line) var(--pct,50%));cursor:pointer;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:var(--card);border:2.5px solid var(--bronze-d);box-shadow:0 1px 4px rgba(60,45,25,.3);transition:.12s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.18);background:var(--bronze-l)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--card);border:2.5px solid var(--bronze-d);cursor:pointer}
+.weights-note{font-size:10.5px;color:var(--ink2);background:var(--paper);border-radius:8px;padding:7px 10px;margin-top:2px;line-height:1.4}
+.weights-note b{color:var(--ink)}
+.seg{display:flex;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:2px}
+.seg button{flex:1;font-family:'Archivo Narrow',sans-serif;border:none;background:var(--paper);color:var(--ink2);padding:6px 4px;font-size:10px;
+  letter-spacing:.05em;text-transform:uppercase;cursor:pointer;font-weight:600;transition:.15s}
+.seg button.active{background:var(--bronze);color:#fff}
+
+/* ===== Main ===== */
+main{min-width:0}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:0}
+nav.tabs button{font-family:'Archivo Narrow',sans-serif;border:none;background:transparent;color:var(--ink2);
+  padding:9px 15px 11px;font-size:12px;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;font-weight:600;
+  border-bottom:2px solid transparent;transition:.15s;margin-bottom:-1px}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs button.active{color:var(--bronze-d);border-bottom-color:var(--bronze)}
+.tab{display:none;animation:fade .4s ease}
+.tab.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* KPI cards */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px 17px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--accent,var(--bronze))}
+.kpi .k-lbl{font-family:'Archivo Narrow',sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+.kpi .k-val{font-family:'Fraunces',serif;font-weight:600;font-size:28px;line-height:1.05;margin-top:7px;letter-spacing:-.01em}
+.kpi .k-val small{font-size:13px;color:var(--ink2);font-weight:500;font-family:'Archivo'}
+.kpi .k-sub{font-size:11px;color:var(--ink2);margin-top:5px;font-variant-numeric:tabular-nums}
+.kpi .k-sub b{font-weight:700}
+
+/* cards & charts */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1.4fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+.card h3{font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card h3 .tag{font-family:'Archivo Narrow',sans-serif;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze-d);
+  font-weight:700;background:var(--paper);border:1px solid var(--line2);border-radius:999px;padding:3px 10px}
+.card .cap{font-size:11.5px;color:var(--ink2);margin-top:2px;margin-bottom:6px}
+.chart-box{position:relative;width:100%}
+canvas{max-width:100%}
+
+/* table */
+.tbl-wrap{overflow-x:auto;margin-top:6px}
+table.pnl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:12px;min-width:680px}
+table.pnl th,table.pnl td{padding:6px 9px;text-align:right;white-space:nowrap}
+table.pnl thead th{font-family:'Archivo Narrow',sans-serif;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);
+  border-bottom:1.5px solid var(--line);font-weight:700;background:var(--paper)}
+table.pnl th:first-child,table.pnl td:first-child{text-align:left;font-weight:500;position:sticky;left:0;background:var(--card)}
+table.pnl thead th:first-child{background:var(--paper)}
+table.pnl tbody tr:hover td{background:var(--paper2)}
+table.pnl tbody tr:hover td:first-child{background:var(--paper2)}
+table.pnl tr.sum td{font-weight:700;border-top:1px solid var(--line2)}
+table.pnl tr.big td{font-family:'Fraunces';font-weight:600;font-size:13px;border-top:2px solid var(--bronze);border-bottom:2px solid var(--bronze)}
+table.pnl tr.pct td{color:var(--ink2);font-size:11px;font-style:italic}
+table.pnl tr.pct td:first-child{font-style:normal}
+.colsep{border-left:1px dashed var(--line)!important}
+.proj-col{background:rgba(156,122,67,.045)}
+
+/* valuation method bars */
+.method{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line2)}
+.method:last-child{border-bottom:none}
+.m-ic{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;font-family:'Fraunces';font-weight:600;font-size:18px;color:#fff}
+.m-body{flex:1;min-width:0}
+.m-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.m-name{font-weight:600;font-size:13.5px}
+.m-name span{font-weight:400;color:var(--ink2);font-size:11px}
+.m-val{font-family:'Fraunces';font-weight:600;font-size:16px}
+.m-bar{height:7px;border-radius:5px;background:var(--line);margin-top:7px;overflow:hidden}
+.m-bar i{display:block;height:100%;border-radius:5px;transition:width .5s cubic-bezier(.3,1,.3,1)}
+.m-meta{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink2);margin-top:4px}
+
+/* sensitivity */
+table.sens{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:12px}
+table.sens th,table.sens td{padding:8px 6px;text-align:center;border:1px solid var(--line2)}
+table.sens th{font-family:'Archivo Narrow';font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);font-weight:700;background:var(--paper)}
+table.sens td.rowh{font-family:'Archivo Narrow';font-weight:700;color:var(--ink2);background:var(--paper);font-size:11px}
+table.sens td.cur{outline:2.5px solid var(--ink);outline-offset:-2.5px;font-weight:800}
+
+.foot{max-width:1480px;margin:0 auto;padding:6px 26px 40px;color:var(--ink2);font-size:11px;line-height:1.6}
+.foot b{color:var(--ink)}
+.info{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;border:1px solid var(--line);color:var(--ink2);
+  font-size:9px;font-weight:700;cursor:help;font-family:'Archivo';margin-left:5px;vertical-align:middle}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:var(--ink2)}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:-1px}
+
+@media (max-width:1080px){
+  .wrap{grid-template-columns:1fr}
+  aside{position:static;order:-1}
+  .g2,.g3{grid-template-columns:1fr}
+  .head-val{width:100%;justify-content:space-between;margin-left:0}
+}
+@media (max-width:560px){
+  .head-inner{padding:12px 16px}
+  .wrap{padding:16px 14px 60px}
+  .brand .name{font-size:20px}
+  .val-badge .big{font-size:24px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="brand">
+      <div class="name">Pronovias</div>
+      <div class="sub">Project Praline · Valuation &amp; 5Y Business Plan</div>
+    </div>
+    <div class="head-val">
+      <div class="scen" id="scenPills">
+        <button data-scen="conservador">Conservador</button>
+        <button data-scen="base" class="active">Base</button>
+        <button data-scen="optimista">Optimista</button>
+      </div>
+      <div class="val-badge">
+        <div class="lbl">Valuación Pre-Money</div>
+        <div class="big num"><span id="hdrVal">204,8</span><small>MM €</small></div>
+        <div class="val-delta" id="hdrDelta">— vs. Base</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- ============ LEVERS ============ -->
+  <aside>
+    <div class="aside-h">
+      <div class="t">Palancas<span>Levers del modelo</span></div>
+      <button class="reset" id="resetBtn">Reset</button>
+    </div>
+
+    <div class="lever-group">
+      <div class="lg-title">Crecimiento &amp; Operación</div>
+      <div class="lever" data-l="wsGrowth" data-min="-30" data-max="40" data-step="1" data-unit="%" data-fmt="signpct">
+        <div class="row"><label>Wholesale · crecimiento</label><span class="v"></span></div>
+        <input type="range">
+      </div>
+      <div class="lever" data-l="retailGrowth" data-min="-30" data-max="40" data-step="1" data-unit="%" data-fmt="signpct">
+        <div class="row"><label>Retail · crecimiento</label><span class="v"></span></div>
+        <input type="range">
+      </div>
+      <div class="lever" data-l="gmDelta" data-min="-5" data-max="5" data-step="0.5" data-unit="pp" data-fmt="signpp">
+        <div class="row"><label>Margen bruto · ajuste</label><span class="v"></span></div>
+        <input type="range">
+      </div>
+      <div class="lever" data-l="opexEff" data-min="0" data-max="30" data-step="1" data-unit="%" data-fmt="pct">
+        <div class="row"><label>Eficiencia overhead</label><span class="v"></span></div>
+        <input type="range">
+      </div>
+      <div class="lever" data-l="staffOpt" data-min="0" data-max="25" data-step="1" data-unit="%" data-fmt="pct">
+        <div class="row"><label>Optimización personal (RR.HH.)</label><span class="v"></span></div>
+        <input type="range">
+      </div>
+    </div>
+
+    <div class="lever-group">
+      <div class="lg-title">Múltiplos &amp; Ponderación</div>
+      <div class="lever" data-l="ebitdaMult" data-min="4" data-max="12" data-step="0.25" data-unit="x" data-fmt="mult">
+        <div class="row"><label>Múltiplo EBITDA</label><span class="v"></span></div>
+        <input type="range">
+      </div>
+      <div class="lever" data-l="salesMult" data-min="0.5" data-max="4" data-step="0.1" data-unit="x" data-fmt="mult">
+        <div class="row"><label>Múltiplo Ventas</label><span class="v"></span></div>
+        <input type="range">
+      </div>
+      <div class="lever" data-l="wEbitda" data-min="0" data-max="100" data-step="5" data-unit="%" data-fmt="pct">
+        <div class="row"><label>Peso · Múltiplo EBITDA</label><span class="v"></span></div>
+        <input type="range">
+      </div>
+      <div class="lever" data-l="wSales" data-min="0" data-max="100" data-step="5" data-unit="%" data-fmt="pct">
+        <div class="row"><label>Peso · Múltiplo Ventas</label><span class="v"></span></div>
+        <input type="range">
+      </div>
+      <div class="weights-note">Peso <b>DCF</b> = resto · <b id="wDcfTxt">30%</b>. Los pesos se ajustan automáticamente para sumar 100%.</div>
+    </div>
+
+    <div class="lever-group">
+      <div class="lg-title">DCF &amp; Fiscalidad</div>
+      <div class="lever" data-l="wacc" data-min="5" data-max="20" data-step="0.5" data-unit="%" data-fmt="pct1">
+        <div class="row"><label>Tasa de descuento (WACC)</label><span class="v"></span></div>
+        <input type="range">
+      </div>
+      <div class="lever" data-l="gTerminal" data-min="0" data-max="4" data-step="0.25" data-unit="%" data-fmt="pct1">
+        <div class="row"><label>Crecimiento terminal (g)</label><span class="v"></span></div>
+        <input type="range">
+      </div>
+      <div class="lever" data-l="taxRate" data-min="0" data-max="35" data-step="1" data-unit="%" data-fmt="pct">
+        <div class="row"><label>Tipo impositivo</label><span class="v"></span></div>
+        <input type="range">
+      </div>
+      <div style="margin-top:4px">
+        <label style="font-size:12px;font-weight:500;display:block;margin-bottom:6px">Base del múltiplo de ventas
+          <span class="info" title="El modelo original referencia la línea de Franquicias (2,42 MM€) como base del múltiplo de ventas. Puedes alternar a Ingresos totales 2025.">i</span></label>
+        <div class="seg" id="salesBaseSeg">
+          <button data-sb="model" class="active">Modelo (Franq.)</button>
+          <button data-sb="total">Ingresos tot.</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main>
+    <nav class="tabs" id="tabs">
+      <button data-tab="resumen" class="active">Resumen</button>
+      <button data-tab="valuacion">Valuación</button>
+      <button data-tab="pnl">Cuenta de Resultados</button>
+      <button data-tab="canales">Canales</button>
+      <button data-tab="mercados">Mercados</button>
+      <button data-tab="cashdcf">Cash Flow &amp; DCF</button>
+      <button data-tab="sensibilidad">Sensibilidad</button>
+    </nav>
+
+    <!-- RESUMEN -->
+    <section class="tab active" id="tab-resumen">
+      <div class="kpis" id="kpisMain"></div>
+      <div class="grid g3" style="margin-bottom:18px">
+        <div class="card">
+          <h3>Ingresos por canal <span class="tag">2022 → 2031 · MM €</span></h3>
+          <div class="cap">Histórico (2022-24), base (2025) y proyección a 5 años. Áreas apiladas por canal.</div>
+          <div class="chart-box" style="height:330px"><canvas id="cRevStack"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>EBITDA <span class="tag">MM € · %</span></h3>
+          <div class="cap">Evolución del EBITDA y margen sobre ventas.</div>
+          <div class="chart-box" style="height:330px"><canvas id="cEbitda"></canvas></div>
+        </div>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <h3>Composición de la valuación <span class="tag">MM €</span></h3>
+          <div class="cap">Aportación ponderada de cada metodología al valor pre-money.</div>
+          <div id="methodList"></div>
+        </div>
+        <div class="card">
+          <h3>Márgenes <span class="tag">% sobre ventas</span></h3>
+          <div class="cap">Margen bruto, EBITDA y beneficio neto.</div>
+          <div class="chart-box" style="height:300px"><canvas id="cMargins"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUACION -->
+    <section class="tab" id="tab-valuacion">
+      <div class="kpis" id="kpisVal"></div>
+      <div class="grid g3" style="margin-bottom:18px">
+        <div class="card">
+          <h3>Puente de valuación <span class="tag">3 metodologías → valor combinado</span></h3>
+          <div class="cap">Contribución ponderada de cada método al valor pre-money (MM €).</div>
+          <div class="chart-box" style="height:340px"><canvas id="cValBridge"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Detalle por método</h3>
+          <div class="cap">Valor bruto, peso y aportación.</div>
+          <div id="methodList2"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Múltiplos implícitos <span class="tag">sobre EBITDA y ventas 2025</span></h3>
+        <div class="cap">Valor combinado expresado como múltiplo de las métricas base.</div>
+        <div class="kpis" id="impliedMult" style="margin:8px 0 0"></div>
+      </div>
+    </section>
+
+    <!-- P&L -->
+    <section class="tab" id="tab-pnl">
+      <div class="card">
+        <h3>Cuenta de resultados proyectada <span class="tag">MM € · 2022-2031</span></h3>
+        <div class="cap">Columnas con fondo cálido = proyección recalculada por los levers. Histórico y base 2025 fijos.</div>
+        <div class="tbl-wrap"><table class="pnl" id="pnlTable"></table></div>
+      </div>
+    </section>
+
+    <!-- CANALES -->
+    <section class="tab" id="tab-canales">
+      <div class="kpis" id="kpisCh"></div>
+      <div class="grid g2" style="margin-bottom:18px">
+        <div class="card">
+          <h3>Mix de ingresos <span class="tag">% por canal</span></h3>
+          <div class="cap">Evolución de la participación de cada canal.</div>
+          <div class="chart-box" style="height:320px"><canvas id="cMix"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>CAGR por canal <span class="tag">2025 → 2031</span></h3>
+          <div class="cap">Tasa de crecimiento anual compuesta de la proyección.</div>
+          <div class="chart-box" style="height:320px"><canvas id="cCagr"></canvas></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Ingresos por canal <span class="tag">MM €</span></h3>
+        <div class="chart-box" style="height:300px"><canvas id="cChLines"></canvas></div>
+      </div>
+    </section>
+
+    <!-- MERCADOS -->
+    <section class="tab" id="tab-mercados">
+      <div class="card" style="margin-bottom:18px">
+        <h3>Estructura por mercado <span class="tag">13 mercados · proyección Año 1 · miles €</span></h3>
+        <div class="cap">Desglose Retail / Wholesale / Franquicia según la estructura geográfica interna de Pronovias. Escalado por los levers de crecimiento.</div>
+        <div class="chart-box" style="height:430px"><canvas id="cMarkets"></canvas></div>
+        <div class="legend">
+          <span><i style="background:var(--wine)"></i>Retail</span>
+          <span><i style="background:var(--slate)"></i>Wholesale</span>
+          <span><i style="background:var(--bronze)"></i>Franquicia</span>
+        </div>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <h3>Top mercados <span class="tag">ingreso total Año 1</span></h3>
+          <div class="chart-box" style="height:340px"><canvas id="cMktTop"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Crecimiento Año 1 → Año 5 <span class="tag">Retail + Wholesale</span></h3>
+          <div class="cap">Comparativa del ingreso por mercado entre el primer y el último año de proyección.</div>
+          <div class="chart-box" style="height:340px"><canvas id="cMktGrowth"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASH & DCF -->
+    <section class="tab" id="tab-cashdcf">
+      <div class="kpis" id="kpisCash"></div>
+      <div class="grid g2" style="margin-bottom:18px">
+        <div class="card">
+          <h3>Estado de flujos de caja <span class="tag">MM € · 2026-2031</span></h3>
+          <div class="cap">Operaciones, inversiones, financiación y caja acumulada.</div>
+          <div class="chart-box" style="height:330px"><canvas id="cCash"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Puente del DCF <span class="tag">valor presente · MM €</span></h3>
+          <div class="cap">Valor presente de cada flujo + valor terminal = VAN.</div>
+          <div class="chart-box" style="height:330px"><canvas id="cDcf"></canvas></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Flujos de valuación <span class="tag">MM €</span></h3>
+        <div class="cap">Flujo operativo + capex + valor terminal (último año), descontados al WACC.</div>
+        <div class="tbl-wrap"><table class="pnl" id="dcfTable"></table></div>
+      </div>
+    </section>
+
+    <!-- SENSIBILIDAD -->
+    <section class="tab" id="tab-sensibilidad">
+      <div class="grid g2" style="margin-bottom:18px">
+        <div class="card">
+          <h3>Valor combinado vs. WACC × Múltiplo EBITDA <span class="tag">MM €</span></h3>
+          <div class="cap">Celda resaltada = combinación actual. Filas: WACC. Columnas: múltiplo EBITDA.</div>
+          <div class="tbl-wrap"><table class="sens" id="sensTable"></table></div>
+        </div>
+        <div class="card">
+          <h3>Tornado de valuación <span class="tag">impacto ±, MM €</span></h3>
+          <div class="cap">Sensibilidad del valor a un movimiento estándar de cada palanca.</div>
+          <div class="chart-box" style="height:360px"><canvas id="cTornado"></canvas></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Valor combinado vs. crecimiento Wholesale <span class="tag">MM €</span></h3>
+        <div class="cap">Sensibilidad del valor pre-money al crecimiento del canal mayorista, principal motor del plan.</div>
+        <div class="chart-box" style="height:300px"><canvas id="cWsSens"></canvas></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="foot">
+  <b>Modelo:</b> Pronovias_Model_-_v03 · Valuación combinada (Múltiplo EBITDA + Múltiplo Ventas + DCF con valor terminal de Gordon). Cifras en MM € salvo indicación. La base 2025 y el histórico son fijos; la proyección 2026-2031, el cash flow y el DCF se recalculan en vivo según las palancas. La estructura por mercado respeta la geografía interna de 13 mercados. Herramienta de análisis — no constituye asesoramiento financiero.
+</div>
+
+<script>
+// ====================================================================
+//  DATOS BASE — extraídos del modelo (MM €). Índices: 0..9
+//  0:2022 1:2023 2:2024 | 3:2025(BASE) | 4:2026 5:2027 6:2028 7:2029 8:2030 9:2031
+// ====================================================================
+const YEARS=[2022,2023,2024,2025,2026,2027,2028,2029,2030,2031];
+const PROJ=[4,5,6,7,8,9];           // años de proyección (recalculados)
+const BASE={
+ retail:[54.4755,51.9637,45.7337,43.5211,37.2035,35.257,38.0224,42.699,50.2798,61.4769],
+ wholesale:[84.8917,76.551,53.1546,41.738,35.7107,57.5725,77.1197,102.8423,134.269,169.6062],
+ franchises:[5.7437,5.1939,3.2368,2.4154,2.0666,2.472,2.7192,2.9911,3.2902,3.6192],
+ other:[0.6348,0.6086,0.4523,0.09,0.09,0.09,0.09,0.09,0.09,0.09],
+ cogs:[-48.3611,-44.2114,-32.5897,-27.1417,-23.2153,-28.3594,-33.1907,-39.1469,-46.471,-55.0083],
+ commCosts:[-10.654,-9.6965,-6.776,-5.4467,-4.6682,-7.335,-7.845,-8.534,-9.3488,-10.2542],
+ staff:[-21.51,-21.51,-21.51,-21.51,-21.51,-21.51,-23.3034,-24.3406,-25.7408,-27.5503],
+ marketing:[-3.6872,-3.6872,-3.6872,-3.6872,-3.6872,-3.6872,-5.0143,-6.5489,-8.6237,-10.8178],
+ profServices:[-3.5606,-3.5606,-3.5606,-3.5606,-3.5606,-3.5606,-3.4879,-3.5485,-3.6113,-3.6753],
+ leasehold:[-0.1669,-0.1669,-0.1669,-0.1669,-0.1669,-0.1669,-0.1356,-0.1038,-0.0733,-0.0422],
+ travelling:[-0.538,-0.538,-0.538,-0.538,-0.538,-0.538,-0.5603,-0.5603,-0.5603,-0.5603],
+ utilities:[-1.0012,-1.0012,-1.0012,-1.0012,-1.0012,-1.0012,-1.024,-1.0473,-1.0721,-1.0973],
+ bankExp:[-1.3302,-1.3302,-1.3302,-1.3302,-1.3302,-1.3302,-1.9551,-2.8132,-3.9868,-5.4847],
+ otherOh:[-0.4542,-0.4542,-0.4542,-0.4542,-0.4542,-0.4542,-0.671,-0.9935,-1.5133,-2.2575],
+ obsolescence:[-0.6933,-0.6933,-0.6933,-0.6933,-0.6933,-0.6933,-0.6933,-0.6933,-0.6933,-0.6933],
+ capitalised:[-8.5552,-8.5552,-8.5552,-8.5552,-8.5552,-8.5552,-8.8485,-9.3285,-10.0226,-10.9589],
+ depreciation:[-1.675,-1.675,-1.675,-1.675,-1.675,-1.8255,-2.124,-2.4685,-2.906,-2.906],
+ interest:[0,0,0,0,0,-1.4,-1.1497,-0.8853,-0.6061,-0.3113],
+ // capex de valuación (inversiones DCF) por año proyección 2026..2031
+ capexVal:[0,-2.61,-3.85,-5.5,-6.15,-7.3],
+ // cash flow financiación (modelo) 2026..2031
+ financing:[25,-4.47,-4.72,-4.99,-5.26,-5.56]
+};
+// Estructura por mercado (miles €) — proyección Año 1 (R/WS/F) y Año 5 (R/WS)
+const MARKETS=[
+ {n:"ESPAÑA",       r1:14974.34, w1:5677.94, f1:1052.38, r5:23015.27, w5:6053.27},
+ {n:"ITALIA",       r1:4216.17,  w1:7714.91, f1:0,       r5:6969.79,  w5:14840.3},
+ {n:"USA · CANADÁ", r1:5282.89,  w1:9688.02, f1:0,       r5:9186.86,  w5:14435.4},
+ {n:"MÉXICO",       r1:2615.75,  w1:2289.9,  f1:40.97,   r5:4422.39,  w5:4340.9},
+ {n:"FRANCIA",      r1:2688.99,  w1:5527.81, f1:0,       r5:4546.21,  w5:5461.92},
+ {n:"PORTUGAL",     r1:2192.91,  w1:4472.5,  f1:188.76,  r5:4449.02,  w5:4419.19},
+ {n:"POLONIA",      r1:779.97,   w1:4472.5,  f1:0,       r5:2109.89,  w5:4419.19},
+ {n:"UK · IRELAND", r1:0,        w1:5067.21, f1:0,       r5:0,        w5:5352.3},
+ {n:"COLOMBIA",     r1:0,        w1:110.16,  f1:40.3,    r5:0,        w5:118.94},
+ {n:"ORIENTE MEDIO",r1:0,        w1:358.01,  f1:228.32,  r5:0,        w5:386.55},
+ {n:"TURQUÍA",      r1:0,        w1:55.08,   f1:132.15,  r5:0,        w5:59.47},
+ {n:"JAPÓN",        r1:0,        w1:96.39,   f1:161.07,  r5:0,        w5:104.07},
+ {n:"OTROS MERCADOS",r1:0,       w1:5480.63, f1:0,       r5:0,        w5:4995.54}
+];
+const EBITDA_2025=13.6792;                  // base fija del múltiplo EBITDA
+const SALES_BASE_MODEL=BASE.franchises[3];  // 2.4154 (referencia literal del modelo)
+const SALES_BASE_TOTAL=BASE.retail[3]+BASE.wholesale[3]+BASE.franchises[3]+BASE.other[3];
+
+const DEFAULTS={wsGrowth:0,retailGrowth:0,gmDelta:0,opexEff:0,staffOpt:0,
+  ebitdaMult:8,salesMult:2.4,wEbitda:50,wSales:20,wacc:12,gTerminal:2,taxRate:23};
+let L={...DEFAULTS};
+let salesBaseMode='model';
+
+const SCENARIOS={
+ base:{...DEFAULTS},
+ optimista:{wsGrowth:18,retailGrowth:12,gmDelta:2,opexEff:12,staffOpt:10,ebitdaMult:9,salesMult:2.8,wEbitda:45,wSales:20,wacc:10,gTerminal:2.5,taxRate:23},
+ conservador:{wsGrowth:-18,retailGrowth:-10,gmDelta:-2,opexEff:0,staffOpt:0,ebitdaMult:7,salesMult:2,wEbitda:55,wSales:20,wacc:14.5,gTerminal:1.5,taxRate:23}
+};
+
+// ====================================================================
+//  MOTOR DE CÁLCULO
+// ====================================================================
+function npvExcel(rate,flows){ // primer flujo descontado 1 periodo (estilo Excel)
+  let s=0; for(let i=0;i<flows.length;i++) s+=flows[i]/Math.pow(1+rate,i+1); return s;
+}
+function clone(a){return a.slice();}
+
+function compute(lev){
+  const wsG=1+lev.wsGrowth/100, rG=1+lev.retailGrowth/100;
+  const gmD=lev.gmDelta/100, ox=1-lev.opexEff/100, st=1-lev.staffOpt/100, tax=lev.taxRate/100;
+
+  const R={retail:clone(BASE.retail),wholesale:clone(BASE.wholesale),franchises:clone(BASE.franchises),
+    other:clone(BASE.other),totalRev:[],cogs:clone(BASE.cogs),gm:[],commCosts:clone(BASE.commCosts),
+    commProfit:[],staff:clone(BASE.staff),overheadOther:[],obsolescence:clone(BASE.obsolescence),
+    capitalised:clone(BASE.capitalised),ebitda:[],depreciation:clone(BASE.depreciation),ebit:[],
+    interest:clone(BASE.interest),ebt:[],tax:[],netProfit:[],gmPct:[],ebitdaPct:[],netPct:[]};
+
+  const ohOther=i=>BASE.marketing[i]+BASE.profServices[i]+BASE.leasehold[i]+BASE.travelling[i]+BASE.utilities[i]+BASE.bankExp[i]+BASE.otherOh[i];
+
+  for(let i=0;i<10;i++){
+    const isP=PROJ.includes(i);
+    if(isP){
+      R.retail[i]=BASE.retail[i]*rG;
+      R.wholesale[i]=BASE.wholesale[i]*wsG;
+    }
+    R.totalRev[i]=R.retail[i]+R.wholesale[i]+R.franchises[i]+R.other[i];
+    const baseTot=BASE.retail[i]+BASE.wholesale[i]+BASE.franchises[i]+BASE.other[i];
+    const baseGmPct=(baseTot+BASE.cogs[i])/baseTot;
+    if(isP){
+      const gmPct=baseGmPct+gmD;
+      R.gm[i]=R.totalRev[i]*gmPct;
+      R.cogs[i]=R.gm[i]-R.totalRev[i];
+      R.commCosts[i]=BASE.commCosts[i]*(R.totalRev[i]/baseTot);
+      R.staff[i]=BASE.staff[i]*st;
+      R.overheadOther[i]=ohOther(i)*ox;
+    }else{
+      R.gm[i]=R.totalRev[i]+R.cogs[i];
+      R.overheadOther[i]=ohOther(i);
+    }
+    R.commProfit[i]=R.gm[i]+R.commCosts[i];
+    R.ebitda[i]=R.commProfit[i]+R.staff[i]+R.overheadOther[i]+R.obsolescence[i]+R.capitalised[i];
+    R.ebit[i]=R.ebitda[i]+R.depreciation[i];
+    R.ebt[i]=R.ebit[i]+R.interest[i];
+    R.tax[i]=isP? -Math.max(R.ebt[i]*tax,0) : BASE.cogs[i]*0; // hist/base: recompute too for consistency
+    R.tax[i]=-Math.max(R.ebt[i]*tax,0);
+    R.netProfit[i]=R.ebt[i]+R.tax[i];
+    R.gmPct[i]=R.gm[i]/R.totalRev[i];
+    R.ebitdaPct[i]=R.ebitda[i]/R.totalRev[i];
+    R.netPct[i]=R.netProfit[i]/R.totalRev[i];
+  }
+
+  // ---- DCF ----
+  const wacc=lev.wacc/100, g=lev.gTerminal/100;
+  const opCF=[], capex=[], cfVal=[], pvVal=[];
+  PROJ.forEach((yi,k)=>{
+    opCF[k]=R.netProfit[yi]-R.depreciation[yi];      // +depreciación (neg) → suma
+    capex[k]=BASE.capexVal[k];
+  });
+  const tv=(opCF[5]+capex[5])/(wacc-g);
+  for(let k=0;k<6;k++){cfVal[k]=opCF[k]+capex[k]+(k===5?tv:0);}
+  for(let k=0;k<6;k++){pvVal[k]=cfVal[k]/Math.pow(1+wacc,k+1);}
+  const dcf=npvExcel(wacc,cfVal);
+  const pvTerminal=tv/Math.pow(1+wacc,6);
+
+  // ---- Valuación combinada ----
+  let we=lev.wEbitda, ws=lev.wSales;
+  if(we+ws>100){const s=we+ws; we=we/s*100; ws=ws/s*100;}
+  const wd=Math.max(0,100-we-ws);
+  const salesBase = salesBaseMode==='model'?SALES_BASE_MODEL:SALES_BASE_TOTAL;
+  const vEbitda=lev.ebitdaMult*EBITDA_2025;
+  const vSales=lev.salesMult*salesBase;
+  const vDcf=dcf;
+  const contribE=vEbitda*we/100, contribS=vSales*ws/100, contribD=vDcf*wd/100;
+  const valuation=contribE+contribS+contribD;
+
+  // cash flow statement (operations = netProfit + |dep|; investments=capex statement; financing)
+  const cfStmt={ops:[],inv:[],fin:[],gen:[],open:[],end:[]};
+  PROJ.forEach((yi,k)=>{
+    cfStmt.ops[k]=R.netProfit[yi]-R.depreciation[yi];
+    cfStmt.inv[k]=BASE.capexVal[k];
+    cfStmt.fin[k]=BASE.financing[k];
+    cfStmt.gen[k]=cfStmt.ops[k]+cfStmt.inv[k]+cfStmt.fin[k];
+    cfStmt.open[k]=k===0?0:cfStmt.end[k-1];
+    cfStmt.end[k]=cfStmt.open[k]+cfStmt.gen[k];
+  });
+
+  return {R,dcf,tv,pvTerminal,opCF,capex,cfVal,pvVal,cfStmt,
+    we,ws,wd,vEbitda,vSales,vDcf,contribE,contribS,contribD,valuation,salesBase,wacc,g};
+}
+
+// ====================================================================
+//  FORMATO
+// ====================================================================
+const f1=x=>x.toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1});
+const f0=x=>Math.round(x).toLocaleString('es-ES');
+const pc0=x=>(x*100).toLocaleString('es-ES',{maximumFractionDigits:0})+'%';
+const pc1=x=>(x*100).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const CO={ink:'#241F1A',ink2:'#5A5046',line:'#D8CDB9',line2:'#E7DECC',paper:'#F4EEE3',
+  bronze:'#9C7A43',bronzeD:'#7A5E30',bronzeL:'#C7A86A',wine:'#7C2B3B',slate:'#3C4A5A',sage:'#6E7A52',
+  green:'#41734F',red:'#A3413C',blush:'#C98B8B'};
+
+Chart.defaults.font.family="'Archivo',sans-serif";
+Chart.defaults.font.size=11;
+Chart.defaults.color=CO.ink2;
+Chart.defaults.plugins.legend.labels.boxWidth=11;
+Chart.defaults.plugins.legend.labels.boxHeight=11;
+Chart.defaults.plugins.legend.labels.usePointStyle=false;
+Chart.defaults.plugins.legend.labels.font={family:"'Archivo Narrow',sans-serif",size:11};
+Chart.defaults.plugins.tooltip.backgroundColor='#241F1A';
+Chart.defaults.plugins.tooltip.padding=10;
+Chart.defaults.plugins.tooltip.cornerRadius=8;
+Chart.defaults.plugins.tooltip.titleFont={family:"'Archivo Narrow'",size:12};
+Chart.defaults.plugins.tooltip.bodyFont={family:"'Archivo'",size:12};
+const gridC={color:CO.line2,drawTicks:false};
+const yMM={grid:gridC,ticks:{callback:v=>f0(v)},border:{display:false}};
+const xCat={grid:{display:false},border:{color:CO.line}};
+
+let CH={}; // chart registry
+function mk(id,cfg){ if(CH[id])CH[id].destroy(); CH[id]=new Chart(document.getElementById(id),cfg); }
+
+// ====================================================================
+//  RENDER
+// ====================================================================
+function kpiCard(lbl,val,unit,sub,accent){
+  return `<div class="kpi" style="--accent:${accent}"><div class="k-lbl">${lbl}</div>
+    <div class="k-val num">${val}${unit?`<small> ${unit}</small>`:''}</div>
+    ${sub?`<div class="k-sub">${sub}</div>`:''}</div>`;
+}
+function deltaTxt(now,base){
+  const d=now-base; if(Math.abs(d)<0.05) return `<span style="color:${CO.ink2}">en línea con Base</span>`;
+  const up=d>0; return `<b style="color:${up?CO.green:CO.red}">${up?'▲':'▼'} ${f1(Math.abs(d))} MM €</b> vs. Base (${f1(BASE_VAL)})`;
+}
+
+let BASE_VAL=0;
+function render(){
+  const M=compute(L);
+  const yrLabels=YEARS.map(String);
+
+  // ---- Header ----
+  document.getElementById('hdrVal').textContent=f1(M.valuation);
+  const dv=M.valuation-BASE_VAL;
+  const hd=document.getElementById('hdrDelta');
+  if(Math.abs(dv)<0.05){hd.textContent='— en línea con Base';hd.style.background='var(--paper2)';hd.style.color=CO.ink2;}
+  else{const up=dv>0;hd.innerHTML=`${up?'▲':'▼'} ${f1(Math.abs(dv))} MM € vs. Base`;
+    hd.style.background=up?'rgba(65,115,79,.14)':'rgba(163,65,60,.14)';hd.style.color=up?CO.green:CO.red;}
+  document.getElementById('wDcfTxt').textContent=Math.round(M.wd)+'%';
+
+  // ---- KPIs Resumen ----
+  document.getElementById('kpisMain').innerHTML=
+    kpiCard('Valuación Pre-Money',f1(M.valuation),'MM €',deltaTxt(M.valuation,BASE_VAL),CO.bronze)+
+    kpiCard('Ingresos 2031',f1(M.R.totalRev[9]),'MM €',`desde ${f1(M.R.totalRev[3])} en 2025`,CO.wine)+
+    kpiCard('EBITDA 2031',f1(M.R.ebitda[9]),'MM €',`margen <b>${pc0(M.R.ebitdaPct[9])}</b>`,CO.slate)+
+    kpiCard('DCF (VAN)',f1(M.dcf),'MM €',`WACC ${pc1(M.wacc)} · g ${pc1(M.g)}`,CO.sage)+
+    kpiCard('Beneficio neto 2031',f1(M.R.netProfit[9]),'MM €',`margen <b>${pc0(M.R.netPct[9])}</b>`,CO.bronzeD);
+
+  // ---- Revenue stacked ----
+  mk('cRevStack',{type:'bar',data:{labels:yrLabels,datasets:[
+    {label:'Retail',data:M.R.retail,backgroundColor:CO.wine,borderRadius:2,stack:'s'},
+    {label:'Wholesale',data:M.R.wholesale,backgroundColor:CO.slate,borderRadius:2,stack:'s'},
+    {label:'Franquicias',data:M.R.franchises,backgroundColor:CO.bronze,borderRadius:2,stack:'s'},
+    {label:'Other',data:M.R.other,backgroundColor:CO.bronzeL,borderRadius:2,stack:'s'}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      scales:{x:{...xCat,stacked:true},y:{...yMM,stacked:true}},
+      plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${f1(c.raw)} MM €`}}}}});
+
+  // ---- EBITDA combo ----
+  mk('cEbitda',{type:'bar',data:{labels:yrLabels,datasets:[
+    {type:'bar',label:'EBITDA',data:M.R.ebitda,backgroundColor:yrLabels.map((_,i)=>PROJ.includes(i)?CO.bronze:CO.bronzeL),borderRadius:3,order:2},
+    {type:'line',label:'Margen EBITDA',data:M.R.ebitdaPct.map(x=>x*100),yAxisID:'y1',borderColor:CO.wine,
+      backgroundColor:CO.wine,tension:.35,pointRadius:3,pointBackgroundColor:CO.wine,borderWidth:2,order:1}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      scales:{x:xCat,y:{...yMM,title:{display:false}},
+        y1:{position:'right',grid:{display:false},border:{display:false},ticks:{callback:v=>v+'%'},min:0}},
+      plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.dataset.label==='Margen EBITDA'?`${c.dataset.label}: ${f1(c.raw)}%`:`${c.dataset.label}: ${f1(c.raw)} MM €`}}}}});
+
+  // ---- Methods list (resumen & valuacion) ----
+  const methodHTML=(M)=>{
+    const rows=[
+      {n:'Múltiplo EBITDA',meta:`${f1(L.ebitdaMult)}× · EBITDA 2025 ${f1(EBITDA_2025)} MM €`,v:M.vEbitda,w:M.we,c:M.contribE,col:CO.bronze,ic:'E'},
+      {n:'Múltiplo Ventas',meta:`${f1(L.salesMult)}× · base ${f1(M.salesBase)} MM €`,v:M.vSales,w:M.ws,c:M.contribS,col:CO.slate,ic:'V'},
+      {n:'DCF',meta:`VAN · WACC ${pc1(M.wacc)} · g ${pc1(M.g)}`,v:M.vDcf,w:M.wd,c:M.contribD,col:CO.wine,ic:'D'}
+    ];
+    const maxc=Math.max(...rows.map(r=>Math.abs(r.c)),1);
+    return rows.map(r=>`<div class="method">
+      <div class="m-ic" style="background:${r.col}">${r.ic}</div>
+      <div class="m-body">
+        <div class="m-top"><div class="m-name">${r.n} <span>${r.meta}</span></div>
+          <div class="m-val num">${f1(r.c)}<span style="font-size:11px;color:var(--ink2);font-weight:500"> MM €</span></div></div>
+        <div class="m-bar"><i style="width:${Math.max(2,Math.abs(r.c)/maxc*100)}%;background:${r.col}"></i></div>
+        <div class="m-meta"><span>Valor bruto ${f1(r.v)} MM €</span><span>Peso ${Math.round(r.w)}%</span></div>
+      </div></div>`).join('')+
+      `<div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:13px;margin-top:3px;border-top:2px solid var(--bronze)">
+        <span style="font-family:'Fraunces';font-weight:600;font-size:15px">Valor combinado</span>
+        <span style="font-family:'Fraunces';font-weight:600;font-size:20px" class="num">${f1(M.valuation)} <small style="font-size:12px;color:var(--ink2)">MM €</small></span></div>`;
+  };
+  document.getElementById('methodList').innerHTML=methodHTML(M);
+  document.getElementById('methodList2').innerHTML=methodHTML(M);
+
+  // ---- Margins ----
+  mk('cMargins',{type:'line',data:{labels:yrLabels,datasets:[
+    {label:'Margen bruto',data:M.R.gmPct.map(x=>x*100),borderColor:CO.bronze,backgroundColor:'transparent',tension:.35,pointRadius:2,borderWidth:2},
+    {label:'Margen EBITDA',data:M.R.ebitdaPct.map(x=>x*100),borderColor:CO.wine,backgroundColor:'transparent',tension:.35,pointRadius:2,borderWidth:2},
+    {label:'Margen neto',data:M.R.netPct.map(x=>x*100),borderColor:CO.slate,backgroundColor:'transparent',tension:.35,pointRadius:2,borderWidth:2}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      scales:{x:xCat,y:{...yMM,ticks:{callback:v=>v+'%'}}},
+      plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${f1(c.raw)}%`}}}}});
+
+  // ---- Valuación tab KPIs ----
+  document.getElementById('kpisVal').innerHTML=
+    kpiCard('Valor combinado',f1(M.valuation),'MM €','pre-money',CO.bronze)+
+    kpiCard('Múltiplo EBITDA',f1(M.vEbitda),'MM €',`${f1(L.ebitdaMult)}× · peso ${Math.round(M.we)}%`,CO.bronzeD)+
+    kpiCard('Múltiplo Ventas',f1(M.vSales),'MM €',`${f1(L.salesMult)}× · peso ${Math.round(M.ws)}%`,CO.slate)+
+    kpiCard('DCF (VAN)',f1(M.vDcf),'MM €',`peso ${Math.round(M.wd)}%`,CO.wine);
+
+  // ---- Valuation bridge (stacked horizontal contributions) ----
+  mk('cValBridge',{type:'bar',data:{labels:['Valor combinado'],datasets:[
+    {label:'Múlt. EBITDA',data:[M.contribE],backgroundColor:CO.bronze,borderRadius:3,stack:'v'},
+    {label:'Múlt. Ventas',data:[M.contribS],backgroundColor:CO.slate,borderRadius:3,stack:'v'},
+    {label:'DCF',data:[M.contribD],backgroundColor:CO.wine,borderRadius:3,stack:'v'}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      scales:{x:{...yMM,stacked:true},y:{...xCat,stacked:true}},
+      plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${f1(c.raw)} MM €`}},
+        datalabels:false}}});
+
+  // ---- Implied multiples ----
+  const totEbitda2031=M.R.ebitda[9], totRev2025=SALES_BASE_TOTAL;
+  document.getElementById('impliedMult').innerHTML=
+    kpiCard('EV / EBITDA 2025',f1(M.valuation/EBITDA_2025),'×','sobre EBITDA base',CO.bronze)+
+    kpiCard('EV / EBITDA 2031',f1(M.valuation/M.R.ebitda[9]),'×','sobre EBITDA proyectado',CO.bronzeD)+
+    kpiCard('EV / Ventas 2025',f1(M.valuation/totRev2025),'×','sobre ingresos base',CO.slate)+
+    kpiCard('EV / Ventas 2031',f1(M.valuation/M.R.totalRev[9]),'×','sobre ingresos proyectados',CO.wine);
+
+  // ---- P&L table ----
+  renderPnl(M);
+
+  // ---- Canales ----
+  document.getElementById('kpisCh').innerHTML=
+    kpiCard('Wholesale 2031',f1(M.R.wholesale[9]),'MM €',`<b style="color:${CO.green}">+${f0((M.R.wholesale[9]/M.R.wholesale[3]-1)*100)}%</b> vs. 2025`,CO.slate)+
+    kpiCard('Retail 2031',f1(M.R.retail[9]),'MM €',`${(M.R.retail[9]/M.R.retail[3]-1)>=0?'+':''}${f0((M.R.retail[9]/M.R.retail[3]-1)*100)}% vs. 2025`,CO.wine)+
+    kpiCard('Franquicias 2031',f1(M.R.franchises[9]),'MM €',`+${f0((M.R.franchises[9]/M.R.franchises[3]-1)*100)}% vs. 2025`,CO.bronze)+
+    kpiCard('Mix WS 2031',pc0(M.R.wholesale[9]/M.R.totalRev[9]),'',`desde ${pc0(M.R.wholesale[3]/M.R.totalRev[3])} en 2025`,CO.bronzeD);
+
+  const mix=ch=>M.R[ch].map((v,i)=>v/M.R.totalRev[i]*100);
+  mk('cMix',{type:'line',data:{labels:yrLabels,datasets:[
+    {label:'Retail',data:mix('retail'),borderColor:CO.wine,backgroundColor:CO.wine+'22',tension:.3,fill:true,pointRadius:2,borderWidth:2,stack:'m'},
+    {label:'Wholesale',data:mix('wholesale'),borderColor:CO.slate,backgroundColor:CO.slate+'22',tension:.3,fill:true,pointRadius:2,borderWidth:2,stack:'m'},
+    {label:'Franquicias',data:mix('franchises'),borderColor:CO.bronze,backgroundColor:CO.bronze+'33',tension:.3,fill:true,pointRadius:2,borderWidth:2,stack:'m'}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      scales:{x:xCat,y:{...yMM,stacked:true,max:100,ticks:{callback:v=>v+'%'}}},
+      plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${f1(c.raw)}%`}}}}});
+
+  const cagr=ch=>{const a=M.R[ch][3],b=M.R[ch][9];return a>0?(Math.pow(b/a,1/6)-1)*100:0;};
+  mk('cCagr',{type:'bar',data:{labels:['Retail','Wholesale','Franquicias','Total'],datasets:[
+    {data:[cagr('retail'),cagr('wholesale'),cagr('franchises'),cagr('totalRev')],
+     backgroundColor:[CO.wine,CO.slate,CO.bronze,CO.bronzeD],borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      scales:{x:xCat,y:{...yMM,ticks:{callback:v=>v+'%'}}},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`CAGR: ${f1(c.raw)}%`}}}}});
+
+  mk('cChLines',{type:'line',data:{labels:yrLabels,datasets:[
+    {label:'Retail',data:M.R.retail,borderColor:CO.wine,backgroundColor:'transparent',tension:.3,pointRadius:2,borderWidth:2},
+    {label:'Wholesale',data:M.R.wholesale,borderColor:CO.slate,backgroundColor:'transparent',tension:.3,pointRadius:2,borderWidth:2},
+    {label:'Franquicias',data:M.R.franchises,borderColor:CO.bronze,backgroundColor:'transparent',tension:.3,pointRadius:2,borderWidth:2}]},
+    options:{responsive:true,maintainAspectRatio:false,scales:{x:xCat,y:yMM},
+      plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${f1(c.raw)} MM €`}}}}});
+
+  // ---- Mercados (escalados por levers) ----
+  const sc=MARKETS.map(m=>({...m,
+    R:m.r1*(1+L.retailGrowth/100),W:m.w1*(1+L.wsGrowth/100),F:m.f1,
+    R5:m.r5*(1+L.retailGrowth/100),W5:m.w5*(1+L.wsGrowth/100)}));
+  mk('cMarkets',{type:'bar',data:{labels:sc.map(m=>m.n),datasets:[
+    {label:'Retail',data:sc.map(m=>m.R),backgroundColor:CO.wine,borderRadius:2,stack:'k'},
+    {label:'Wholesale',data:sc.map(m=>m.W),backgroundColor:CO.slate,borderRadius:2,stack:'k'},
+    {label:'Franquicia',data:sc.map(m=>m.F),backgroundColor:CO.bronze,borderRadius:2,stack:'k'}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      scales:{x:{...yMM,stacked:true,ticks:{callback:v=>f0(v)}},y:{...xCat,stacked:true,ticks:{font:{size:10}}}},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${f0(c.raw)} k€`}}}}});
+
+  const tot=sc.map(m=>({n:m.n,t:m.R+m.W+m.F})).sort((a,b)=>b.t-a.t).slice(0,8);
+  mk('cMktTop',{type:'bar',data:{labels:tot.map(m=>m.n),datasets:[
+    {data:tot.map(m=>m.t),backgroundColor:CO.bronze,borderRadius:3}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      scales:{x:{...yMM,ticks:{callback:v=>f0(v)}},y:{...xCat,ticks:{font:{size:10}}}},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${f0(c.raw)} k€`}}}}});
+
+  const g8=sc.filter(m=>(m.R+m.W)>0).map(m=>({n:m.n,y1:m.R+m.W,y5:m.R5+m.W5})).sort((a,b)=>b.y5-a.y5).slice(0,8);
+  mk('cMktGrowth',{type:'bar',data:{labels:g8.map(m=>m.n),datasets:[
+    {label:'Año 1',data:g8.map(m=>m.y1),backgroundColor:CO.bronzeL,borderRadius:3},
+    {label:'Año 5',data:g8.map(m=>m.y5),backgroundColor:CO.slate,borderRadius:3}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      scales:{x:{...xCat,ticks:{font:{size:9}}},y:{...yMM,ticks:{callback:v=>f0(v)}}},
+      plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${f0(c.raw)} k€`}}}}});
+
+  // ---- Cash & DCF ----
+  document.getElementById('kpisCash').innerHTML=
+    kpiCard('Caja final 2031',f1(M.cfStmt.end[5]),'MM €','acumulada',CO.bronze)+
+    kpiCard('Flujo operativo 2031',f1(M.cfStmt.ops[5]),'MM €','antes de capex',CO.slate)+
+    kpiCard('Valor terminal',f1(M.tv),'MM €',`VP ${f1(M.pvTerminal)} MM €`,CO.wine)+
+    kpiCard('DCF (VAN)',f1(M.dcf),'MM €',`${pc0(M.pvTerminal/M.dcf)} del valor`,CO.sage);
+
+  const projYr=PROJ.map(i=>String(YEARS[i]));
+  mk('cCash',{type:'bar',data:{labels:projYr,datasets:[
+    {label:'Operaciones',data:M.cfStmt.ops,backgroundColor:CO.sage,borderRadius:2,stack:'c'},
+    {label:'Inversiones',data:M.cfStmt.inv,backgroundColor:CO.wine,borderRadius:2,stack:'c'},
+    {label:'Financiación',data:M.cfStmt.fin,backgroundColor:CO.bronze,borderRadius:2,stack:'c'},
+    {type:'line',label:'Caja acumulada',data:M.cfStmt.end,borderColor:CO.ink,backgroundColor:CO.ink,tension:.3,pointRadius:3,borderWidth:2.5,stack:false}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      scales:{x:{...xCat,stacked:true},y:{...yMM,stacked:true}},
+      plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${f1(c.raw)} MM €`}}}}});
+
+  // DCF bridge (cumulative present values + terminal)
+  const dcfLabels=[...projYr.map(y=>'VP '+y),'V. Terminal'];
+  const opPv=M.PV?M.PV:M.pvVal; // pvVal includes terminal in last year; split it
+  const pvOps=M.pvVal.map((v,k)=>k===5?(M.opCF[5]+M.capex[5])/Math.pow(1+M.wacc,6):v);
+  const dcfData=[...pvOps,M.pvTerminal];
+  mk('cDcf',{type:'bar',data:{labels:dcfLabels,datasets:[
+    {data:dcfData,backgroundColor:dcfLabels.map((_,i)=>i===dcfLabels.length-1?CO.wine:CO.slate),borderRadius:3}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      scales:{x:{...xCat,ticks:{font:{size:10}}},y:yMM},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${f1(c.raw)} MM €`,
+        footer:items=>'∑ VAN = '+f1(M.dcf)+' MM €'}}}}});
+
+  renderDcfTable(M);
+
+  // ---- Sensibilidad ----
+  renderSens(M);
+  renderTornado(M);
+
+  // WS sensitivity line
+  const wsRange=[];for(let g=-30;g<=40;g+=10)wsRange.push(g);
+  const wsVals=wsRange.map(g=>compute({...L,wsGrowth:g}).valuation);
+  mk('cWsSens',{type:'line',data:{labels:wsRange.map(g=>(g>=0?'+':'')+g+'%'),datasets:[
+    {label:'Valor combinado',data:wsVals,borderColor:CO.bronze,backgroundColor:CO.bronze+'22',fill:true,tension:.3,pointRadius:3,borderWidth:2.5,
+     pointBackgroundColor:wsRange.map(g=>g===L.wsGrowth?CO.wine:CO.bronze)}]},
+    options:{responsive:true,maintainAspectRatio:false,scales:{x:xCat,y:yMM},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`Valor: ${f1(c.raw)} MM €`}}}}});
+}
+
+function pnlRow(label,arr,cls,isPct){
+  let html=`<tr class="${cls||''}"><td>${label}</td>`;
+  arr.forEach((v,i)=>{
+    const proj=PROJ.includes(i)?' proj-col':'';
+    const sep=(i===3||i===4)?' colsep':'';
+    const val=isPct?pc0(v):f1(v);
+    html+=`<td class="num${proj}${sep}">${val}</td>`;
+  });
+  return html+'</tr>';
+}
+function renderPnl(M){
+  const heads=['','2022','2023','2024','2025<br><small>BASE</small>','2026','2027','2028','2029','2030','2031'];
+  let h='<thead><tr>'+heads.map((x,i)=>`<th class="${(i===4||i===5)?'colsep':''}">${x}</th>`).join('')+'</tr></thead><tbody>';
+  const R=M.R;
+  h+=pnlRow('Retail',R.retail);
+  h+=pnlRow('Wholesale',R.wholesale);
+  h+=pnlRow('Franquicias',R.franchises);
+  h+=pnlRow('Other',R.other);
+  h+=pnlRow('Ingresos totales',R.totalRev,'sum');
+  h+=pnlRow('COGS',R.cogs);
+  h+=pnlRow('Margen bruto',R.gm,'sum');
+  h+=pnlRow('Margen bruto %',R.gmPct,'pct',true);
+  h+=pnlRow('Costes comerciales',R.commCosts);
+  h+=pnlRow('Personal',R.staff);
+  h+=pnlRow('Otros overhead',R.overheadOther);
+  h+=pnlRow('Obsolescencia',R.obsolescence);
+  h+=pnlRow('Costes capitalizados',R.capitalised);
+  h+=pnlRow('EBITDA',R.ebitda,'big');
+  h+=pnlRow('EBITDA %',R.ebitdaPct,'pct',true);
+  h+=pnlRow('Amortización',R.depreciation);
+  h+=pnlRow('EBIT',R.ebit,'sum');
+  h+=pnlRow('Intereses',R.interest);
+  h+=pnlRow('Impuestos',R.tax);
+  h+=pnlRow('Beneficio neto',R.netProfit,'big');
+  h+=pnlRow('Beneficio neto %',R.netPct,'pct',true);
+  h+='</tbody>';
+  document.getElementById('pnlTable').innerHTML=h;
+}
+function renderDcfTable(M){
+  const yr=PROJ.map(i=>YEARS[i]);
+  let h='<thead><tr><th></th>'+yr.map(y=>`<th>${y}</th>`).join('')+'</tr></thead><tbody>';
+  const row=(lbl,arr,cls)=>{let r=`<tr class="${cls||''}"><td>${lbl}</td>`;arr.forEach(v=>r+=`<td class="num">${f1(v)}</td>`);return r+'</tr>';};
+  h+=row('Flujo operativo',M.opCF);
+  h+=row('Capex (inversiones)',M.capex);
+  const tvRow=[0,0,0,0,0,M.tv]; h+=row('Valor terminal',tvRow);
+  h+=row('Flujo de valuación',M.cfVal,'sum');
+  h+=row('Valor presente (VP)',M.pvVal,'big');
+  h+='</tbody>';
+  document.getElementById('dcfTable').innerHTML=h;
+}
+function renderSens(M){
+  const waccs=[8,10,12,14,16],mults=[6,7,8,9,10];
+  let h='<thead><tr><th>WACC \\ Múlt.</th>'+mults.map(m=>`<th>${m}×</th>`).join('')+'</tr></thead><tbody>';
+  waccs.forEach(w=>{
+    h+=`<tr><td class="rowh">${w}%</td>`;
+    mults.forEach(m=>{
+      const v=compute({...L,wacc:w,ebitdaMult:m}).valuation;
+      const cur=(Math.abs(w-L.wacc)<0.01 && Math.abs(m-L.ebitdaMult)<0.01)?' cur':'';
+      // shade
+      h+=`<td class="num${cur}" style="background:${shade(v)}">${f0(v)}</td>`;
+    });
+    h+='</tr>';
+  });
+  h+='</tbody>';
+  document.getElementById('sensTable').innerHTML=h;
+}
+function shade(v){
+  const min=120,max=300;const t=Math.max(0,Math.min(1,(v-min)/(max-min)));
+  // ivory -> bronze
+  const r=Math.round(244-(244-156)*t),g=Math.round(238-(238-122)*t*.7),b=Math.round(227-(227-67)*t*.5);
+  return `rgba(${r},${g},${b},${.18+t*.5})`;
+}
+function renderTornado(M){
+  const base=M.valuation;
+  const tests=[
+    {n:'Wholesale ±15%',lo:{...L,wsGrowth:L.wsGrowth-15},hi:{...L,wsGrowth:L.wsGrowth+15}},
+    {n:'WACC ±2pp',lo:{...L,wacc:L.wacc+2},hi:{...L,wacc:L.wacc-2}},
+    {n:'Múlt. EBITDA ±1x',lo:{...L,ebitdaMult:L.ebitdaMult-1},hi:{...L,ebitdaMult:L.ebitdaMult+1}},
+    {n:'Margen ±2pp',lo:{...L,gmDelta:L.gmDelta-2},hi:{...L,gmDelta:L.gmDelta+2}},
+    {n:'g terminal ±1pp',lo:{...L,gTerminal:Math.max(0,L.gTerminal-1)},hi:{...L,gTerminal:L.gTerminal+1}},
+    {n:'Retail ±10%',lo:{...L,retailGrowth:L.retailGrowth-10},hi:{...L,retailGrowth:L.retailGrowth+10}},
+    {n:'Overhead ef. ±10pp',lo:{...L,opexEff:Math.max(0,L.opexEff-10)},hi:{...L,opexEff:L.opexEff+10}}
+  ].map(t=>{const lo=compute(t.lo).valuation-base,hi=compute(t.hi).valuation-base;
+    return {n:t.n,lo,hi,span:Math.abs(hi-lo)};}).sort((a,b)=>b.span-a.span);
+  mk('cTornado',{type:'bar',data:{labels:tests.map(t=>t.n),datasets:[
+    {label:'Caso bajo',data:tests.map(t=>t.lo),backgroundColor:CO.wine,borderRadius:2,stack:'t'},
+    {label:'Caso alto',data:tests.map(t=>t.hi),backgroundColor:CO.sage,borderRadius:2,stack:'t'}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      scales:{x:{...yMM,title:{display:true,text:'Δ valor vs. actual (MM €)',font:{size:10}}},y:{...xCat,ticks:{font:{size:10}}}},
+      plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.raw>=0?'+':''}${f1(c.raw)} MM €`}}}}});
+}
+
+// ====================================================================
+//  UI WIRING
+// ====================================================================
+function fmtLever(el,val){
+  const fmt=el.dataset.fmt;
+  if(fmt==='signpct')return (val>0?'+':'')+val+'%';
+  if(fmt==='pct')return val+'%';
+  if(fmt==='pct1')return f1(val)+'%';
+  if(fmt==='signpp')return (val>0?'+':'')+f1(val)+' pp';
+  if(fmt==='mult')return f1(val)+'×';
+  return val;
+}
+function syncLeverUI(){
+  document.querySelectorAll('.lever').forEach(el=>{
+    const key=el.dataset.l,inp=el.querySelector('input'),vEl=el.querySelector('.v');
+    const min=+el.dataset.min,max=+el.dataset.max;
+    inp.min=min;inp.max=max;inp.step=+el.dataset.step;inp.value=L[key];
+    vEl.textContent=fmtLever(el,L[key]);
+    inp.style.setProperty('--pct',((L[key]-min)/(max-min)*100)+'%');
+  });
+}
+document.querySelectorAll('.lever input').forEach(inp=>{
+  const el=inp.closest('.lever'),key=el.dataset.l;
+  inp.addEventListener('input',()=>{
+    L[key]=+inp.value;
+    // constrain weights so wEbitda+wSales<=100
+    if((key==='wEbitda'||key==='wSales')&&L.wEbitda+L.wSales>100){
+      const other=key==='wEbitda'?'wSales':'wEbitda';
+      L[other]=Math.max(0,100-L[key]);
+    }
+    syncLeverUI();
+    setScenPill(null);
+    render();
+  });
+});
+function setScenPill(name){
+  document.querySelectorAll('#scenPills button').forEach(b=>b.classList.toggle('active',b.dataset.scen===name));
+}
+document.querySelectorAll('#scenPills button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    L={...SCENARIOS[b.dataset.scen]};
+    setScenPill(b.dataset.scen);
+    syncLeverUI();render();
+  });
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  L={...DEFAULTS};setScenPill('base');syncLeverUI();render();
+});
+document.querySelectorAll('#salesBaseSeg button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    salesBaseMode=b.dataset.sb;
+    document.querySelectorAll('#salesBaseSeg button').forEach(x=>x.classList.toggle('active',x===b));
+    render();
+  });
+});
+document.querySelectorAll('#tabs button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x===b));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.id==='tab-'+b.dataset.tab));
+    // resize charts in newly shown tab
+    Object.values(CH).forEach(c=>{try{c.resize()}catch(e){}});
+  });
+});
+
+// init
+BASE_VAL=compute({...DEFAULTS}).valuation;
+syncLeverUI();
+render();
+</script>
+</body>
+</html>
